@@ -1680,8 +1680,11 @@ deleted. Branch + Vercel preview + pull request; merge needs a separate OWNER-GO
                                              https://baltic.eveverified.com/ ; the Marine row is
                                              unchanged; action column of fixed width so both
                                              buttons align
-    EDIT lib/constants.ts                    "Baltic – Verifiable Science" directly after Marine in
-                                             the existing menu group
+    EDIT lib/constants.ts                    menu group renamed "Autonomous Systems" ->
+                                             "Applications" (owner 2026-12-03); "Baltic – Verifiable
+                                             Science" directly after Marine - two equal
+                                             applications of EVE; "For maritime teams" (/#maritime)
+                                             kept
     EDIT data/demonstrations.ts              pin block re-pinned to THIS file's v1.13 hash
 
 ### Q2 - Wording and sources
@@ -1714,9 +1717,10 @@ partner or data-source names.
                 external demo links: marine /, marine /voyage-evidence/, baltic /
     home        both rows visible below the menu at 390, 768, 1024, 1280 and 1440 px; menu one
                 row; buttons aligned; no horizontal overflow; no console errors; the menu group
-                shows Marine, Baltic, For maritime teams
+                "Applications" shows Marine, Baltic, For maritime teams (re-run after the rename)
 
-### Q4 - Open point for the owner
+### Q4 - Owner decision recorded
 
-- The menu group is labelled "Autonomous Systems" (owner decision 2026-11-12) and now also
-  holds Baltic, a research platform.
+- 2026-12-03: the menu group is renamed from "Autonomous Systems" (owner decision 2026-11-12)
+  to "Applications"; Marine and Baltic are kept as two equal applications of EVE. Home-page text
+  and exposure unchanged. No other change.
