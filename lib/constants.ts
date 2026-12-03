@@ -70,13 +70,16 @@ export const navItems = [
   { name: 'GRC', href: 'https://grc.eveverified.com' },
   { name: 'Verify', href: 'https://verify.eveverified.com' },
   { name: 'Services', href: '/services' },
-  // §P (v1.12): one durable area for autonomous-system demonstrations. Marine is the
-  // first; further domains are added only when demonstrated and approved.
+  // §P (v1.12) / §Q (v1.13): one durable menu area for EVE's applications. Owner
+  // 2026-12-03: label "Applications"; Marine and Baltic are two equal applications.
+  // Further applications are added only when demonstrated and approved.
   {
-    name: 'Autonomous Systems',
+    name: 'Applications',
     href: 'https://marine.eveverified.com/',
     children: [
       { name: 'Marine – Autonomous Operations', href: 'https://marine.eveverified.com/' },
+      // §Q (v1.13): owner 2026-12-03 - Baltic next to Marine.
+      { name: 'Baltic – Verifiable Science', href: 'https://baltic.eveverified.com/' },
       { name: 'For maritime teams', href: '/#maritime' },
     ]
   },
