@@ -1,5 +1,5 @@
 # WEB RELEASE MODEL — provider-backed story + homepage review (LOCK before code)
-**Status:** LOCKED FOR BUILD v1.12 — v1.2 locked 2026-08-24; v1.3 locked 2026-09-06 after owner review,
+**Status:** LOCKED FOR BUILD v1.13 — v1.2 locked 2026-08-24; v1.3 locked 2026-09-06 after owner review,
   adding section G (governed-development demonstration). Sections A–F and the recorded deviations are
   unchanged from v1.2 (sha256 752ba0a51191e7640dec0fa7ba1629af50b4f44f5ada877bfd8a27a3110df2ba).
   v1.4 locked 2026-10-31 by owner decision, adding section H (Services page and navigation entry).
@@ -29,6 +29,9 @@
   v1.12 written 2026-11-12 by owner request (preview only), adding section P (Marine demonstration
   discoverability). Sections A-O and the recorded deviations are unchanged from v1.11
   (sha256 f3e82baaaa67c7386fc13751a539d90d5efb789b7b915e4cc56b73c716c59bc6).
+  v1.13 written 2026-12-03 by owner request (preview only), adding section Q (Baltic on the home
+  page and in the menu). Sections A-P and the recorded deviations are unchanged from v1.12
+  (sha256 b72260270ceb272e3b614b3403a2f4e41cf602383efb43c85ca3548ad10eeff6).
   v1.1 recorded the View-refusal excerpts and the interaction specification.
   v1.2 carries the three comprehension rules, which GOVERN that specification.
   Amended before any build consumed the earlier hashes
@@ -1660,3 +1663,60 @@ values are true; no independent re-verification.
 - The menu group label: "Autonomous Systems" (used) or the shorter "Autonomy".
 - Voyage Evidence itself loads map resources from two outside hosts and has no
   Content-Security-Policy (known on the marine site; not changed here).
+
+## Q. BALTIC - VERIFIABLE SCIENCE ON THE HOME PAGE AND IN THE MENU (v1.13 - 2026-12-03)
+
+**Scope:** owner request 2026-12-03: give baltic.eveverified.com the same exposure as the marine
+demonstration - one row in the home-page bar in the same visual form, and an entry next to Marine
+in the menu. Owner's wording used verbatim. Website only. No change to baltic.eveverified.com,
+marine.eveverified.com, EVE Core, VHR, DURING, Atlas governance or any HOLD/HALT. No file is
+deleted. Branch + Vercel preview + pull request; merge needs a separate OWNER-GO.
+
+### Q1 - Changes
+
+    EDIT components/MarineDemoBar/index.tsx  second row in the bar above the hero: tag "New ·
+                                             Scientific Research", "Baltic – Verifiable Science.",
+                                             the owner's text, "Explore Project Baltic" ->
+                                             https://baltic.eveverified.com/ ; the Marine row is
+                                             unchanged; action column of fixed width so both
+                                             buttons align
+    EDIT lib/constants.ts                    "Baltic – Verifiable Science" directly after Marine in
+                                             the existing menu group
+    EDIT data/demonstrations.ts              pin block re-pinned to THIS file's v1.13 hash
+
+### Q2 - Wording and sources
+
+Owner's text (chat 2026-12-03), used verbatim: "New · Scientific Research"; "Baltic – Verifiable
+Science"; "Explore marine biodiversity, environmental data and molecular research through
+verifiable AI research workflows. Connecting scientific knowledge with future real-time sensor
+observations."; "Explore Project Baltic". The link is used without the tracking parameter that
+came with the pasted address.
+
+Checked against the live site and the project card (read 2026-12-03):
+- baltic.eveverified.com answers 200 and presents itself as "Baltic Research Platform", kicker
+  "Project Baltic – Verifiable Science"; published by the owner's installation runs (public
+  update r4 and D-NPASS-3, 2026-12-03).
+- marine biodiversity / environmental data: species distribution models and environmental layers
+  on one chart (live page).
+- molecular research: "From Ecosystem to Molecule"; research library incl. structures (live page,
+  card).
+- AI research workflows: research results carry the review history of the agents; the site itself
+  starts no agent or language model and shows stored, verified packages (live page).
+- "future real-time sensor observations" is stated as future; no sensor connection exists today.
+Not stated: product or species counts (the map catalogue was still being filled when read),
+partner or data-source names.
+
+### Q3 - Checks (local production build, next start, Playwright, Chromium)
+
+    typecheck   tsc --noEmit: pass
+    build       next build: pass (local placeholder values for mail and database variables)
+    crawl       12 internal routes reached from the home page: 0 non-200, 0 missing anchors;
+                external demo links: marine /, marine /voyage-evidence/, baltic /
+    home        both rows visible below the menu at 390, 768, 1024, 1280 and 1440 px; menu one
+                row; buttons aligned; no horizontal overflow; no console errors; the menu group
+                shows Marine, Baltic, For maritime teams
+
+### Q4 - Open point for the owner
+
+- The menu group is labelled "Autonomous Systems" (owner decision 2026-11-12) and now also
+  holds Baltic, a research platform.

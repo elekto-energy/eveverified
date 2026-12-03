@@ -77,6 +77,8 @@ export const navItems = [
     href: 'https://marine.eveverified.com/',
     children: [
       { name: 'Marine – Autonomous Operations', href: 'https://marine.eveverified.com/' },
+      // §Q (v1.13): owner 2026-12-03 - Baltic next to Marine.
+      { name: 'Baltic – Verifiable Science', href: 'https://baltic.eveverified.com/' },
       { name: 'For maritime teams', href: '/#maritime' },
     ]
   },
