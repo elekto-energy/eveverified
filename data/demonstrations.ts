@@ -8,9 +8,9 @@
 // demonstration describes an outcome that was measured and can be checked.
 //
 // Governed by:
-//   app/stories/WEB_RELEASE_MODEL.md            v1.13
-//     4b06d8abf2a63976448c5e30da7b0d4336dc358e9abb28de90c8ee1f65365195
-//     (measured on the working-copy bytes, LF line endings, 2026-12-03)
+//   app/stories/WEB_RELEASE_MODEL.md            v1.14
+//     7b53d104ecbe53334854c4ea56fca0bf097b0ad15235b648035d4555bdb24f65
+//     (measured on the working-copy bytes, LF line endings, 2026-12-08)
 //   app/stories/PROVIDER_BACKED_STORY_MODEL.md  v1.2
 //     c293fb6fac0f483b0a37659111a074c45ef8196c5de08034a70380eb3a36ff5b
 //
