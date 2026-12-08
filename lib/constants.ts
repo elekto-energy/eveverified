@@ -80,6 +80,8 @@ export const navItems = [
       { name: 'Marine – Autonomous Operations', href: 'https://marine.eveverified.com/' },
       // §Q (v1.13): owner 2026-12-03 - Baltic next to Marine.
       { name: 'Baltic – Verifiable Science', href: 'https://baltic.eveverified.com/' },
+      // §R (v1.14): owner 2026-12-08 - Geology as the third application.
+      { name: 'Geology – Evidence-bound Research', href: 'https://geology.eveverified.com/' },
       { name: 'For maritime teams', href: '/#maritime' },
     ]
   },

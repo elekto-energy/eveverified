@@ -1,5 +1,5 @@
 # WEB RELEASE MODEL — provider-backed story + homepage review (LOCK before code)
-**Status:** LOCKED FOR BUILD v1.13 — v1.2 locked 2026-08-24; v1.3 locked 2026-09-06 after owner review,
+**Status:** LOCKED FOR BUILD v1.14 — v1.2 locked 2026-08-24; v1.3 locked 2026-09-06 after owner review,
   adding section G (governed-development demonstration). Sections A–F and the recorded deviations are
   unchanged from v1.2 (sha256 752ba0a51191e7640dec0fa7ba1629af50b4f44f5ada877bfd8a27a3110df2ba).
   v1.4 locked 2026-10-31 by owner decision, adding section H (Services page and navigation entry).
@@ -32,6 +32,9 @@
   v1.13 written 2026-12-03 by owner request (preview only), adding section Q (Baltic on the home
   page and in the menu). Sections A-P and the recorded deviations are unchanged from v1.12
   (sha256 b72260270ceb272e3b614b3403a2f4e41cf602383efb43c85ca3548ad10eeff6).
+  v1.14 written 2026-12-08 by owner request (preview only), adding section R (Geology on the home
+  page and in the menu). Sections A-Q and the recorded deviations are unchanged from v1.13
+  (sha256 4b06d8abf2a63976448c5e30da7b0d4336dc358e9abb28de90c8ee1f65365195).
   v1.1 recorded the View-refusal excerpts and the interaction specification.
   v1.2 carries the three comprehension rules, which GOVERN that specification.
   Amended before any build consumed the earlier hashes
@@ -1724,3 +1727,65 @@ partner or data-source names.
 - 2026-12-03: the menu group is renamed from "Autonomous Systems" (owner decision 2026-11-12)
   to "Applications"; Marine and Baltic are kept as two equal applications of EVE. Home-page text
   and exposure unchanged. No other change.
+
+---
+
+## R. GEOLOGY - EVIDENCE-BOUND RESEARCH ON THE HOME PAGE AND IN THE MENU (v1.14 - 2026-12-08)
+
+**Scope:** owner request 2026-12-08, after geology.eveverified.com went public: the site should be
+reachable from the home page. One more row in the home-page bar in the same visual form as Marine
+and Baltic, and an entry after Baltic in the menu group "Applications". Website only. No change to
+geology.eveverified.com, baltic.eveverified.com, marine.eveverified.com, EVE Core, VHR, DURING,
+Atlas governance or any HOLD/HALT. No file is deleted. Branch `geology-home` + Vercel preview;
+merge needs a separate OWNER-GO.
+
+### R1 - Changes
+
+    EDIT components/MarineDemoBar/index.tsx  third row in the bar above the hero: tag "New ·
+                                             Geological Research", "Geology – Evidence-bound
+                                             Research.", the approved text, "Explore EVA Geology" ->
+                                             https://geology.eveverified.com/ ; the Marine and
+                                             Baltic rows are unchanged
+    EDIT lib/constants.ts                    "Geology – Evidence-bound Research" directly after
+                                             Baltic in "Applications"; "For maritime teams"
+                                             (/#maritime) kept
+    EDIT data/demonstrations.ts              pin block re-pinned to THIS file's v1.14 hash
+
+### R2 - Wording and sources
+
+Wording proposed by the producer and approved by the owner in chat 2026-12-08 (option 1), used
+verbatim: "New · Geological Research"; "Geology – Evidence-bound Research"; "Explore Swedish mineral
+occurrences, historical geological sources and scientific literature on one map. Each record and
+each quoted passage is shown with its source, down to the original page."; "Explore EVA Geology".
+
+Checked against the publication (project card GEO-01, read 2026-12-08):
+- geology.eveverified.com is public since the owner's publication run of 2026-12-07 under his
+  decision 68cfbdc4-e90d-44ea-ab03-999b7a538c24; the run's own outside test: / 200, public and
+  read only, local functions 404, write attempts refused.
+- Swedish mineral occurrences / one map: the published list names seven whole sources (mineral
+  resources, ores and concentrating plants, mineral rights, bedrock, topography, base map,
+  literature) shown on one map.
+- historical geological sources / down to the original page: two document sources with 48
+  documents and 5 645 page images; a quoted passage opens its page with the block marked.
+- scientific literature: a search over the public literature index (fields cleared for
+  publication only; authors and abstracts are not shown).
+- "shown with its source": each record carries its source and snapshot. The function that checks
+  a record against the publisher's file is not part of the public view, and the row does not
+  claim it.
+Not stated: counts of records, works or documents; names of data providers; any AI function (the
+public view starts no agent or language model).
+
+### R3 - Checks (local production build, next start, Playwright, Chromium)
+
+    typecheck   tsc --noEmit: pass
+    build       next build: pass (local placeholder values for mail and database variables)
+    home        three rows visible below the menu at 390, 768, 1024, 1280 and 1440 px; the three
+                buttons start at the same x at every width; no horizontal overflow; no console
+                errors; the button leads to https://geology.eveverified.com/
+    menu        "Applications" shows Marine, Baltic, Geology, For maritime teams (1440 px)
+Not run: the crawl of internal routes of Q3 (no route or internal link was changed).
+
+### R4 - Owner decision recorded
+
+- 2026-12-08: Geology is shown as the third application of EVE next to Marine and Baltic, with
+  the wording of R2. No other change.
